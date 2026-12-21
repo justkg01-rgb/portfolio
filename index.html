@@ -299,6 +299,26 @@ footer{margin-top:56px;border-top:2px solid var(--ink)}
 @media (max-width: 460px){
   .kpis,.hero-nums{grid-template-columns:minmax(0,1fr)}
 }
+.dp-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:18px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.dp-col{scroll-snap-align:start;border:2px solid var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;background:var(--surface)}
+.dp-head{padding:14px 14px 12px;border-bottom:2px solid var(--ink);display:grid;gap:4px}
+.dp-head b{font-weight:900;font-size:17px;letter-spacing:-.03em;line-height:1.25}
+.dp-head span{font-size:13px;color:var(--ink-2)}
+.dp-head .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dp-scroll{height:min(78vh,760px);overflow-y:auto;overscroll-behavior:contain;background:#fff}
+.dp-scroll img,.dp-scroll video{display:block;width:100%;height:auto;background:#f2f2f2}
+.dp-big{justify-self:start;margin-top:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:5px 13px;border-radius:999px;cursor:pointer}
+.dp-big:hover{background:var(--key);color:var(--on-key)}
+.dp-scroll{cursor:zoom-in}
+.dp-lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.dp-lb[hidden]{display:none}
+.dp-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-left,0px));color:#fff}
+.dp-lb-bar b{font-weight:900;font-size:17px;letter-spacing:-.03em}
+.dp-lb-bar button{border:1.5px solid #fff;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:6px 16px;border-radius:999px;cursor:pointer}
+.dp-lb-body{overflow-y:auto;overscroll-behavior:contain}
+.dp-lb-body .pg{max-width:780px;margin:0 auto;background:#fff}
+.dp-lb-body img,.dp-lb-body video{display:block;width:100%;height:auto;background:#f2f2f2}
+@media (max-width:720px){.dp-row{grid-auto-columns:86%}.dp-scroll{height:70vh}}
 </style>
 </head>
 <body>
@@ -414,6 +434,17 @@ footer{margin-top:56px;border-top:2px solid var(--ink)}
     </div>
   </div>
 
+  <!-- ===== 상세페이지 뷰 ===== -->
+  <div id="viewDetail" hidden>
+    <div class="wrap">
+      <section class="page-head">
+        <h2>상세페이지</h2>
+        <p>뷰티 제품 상세페이지에 들어간 영상 작업.</p>
+        <div class="rule" aria-hidden="true"><span class="ic">P</span><hr></div>
+      </section>
+      <section class="block"><div class="dp-row" id="dpRow"></div></section>
+    </div>
+  </div>
   <!-- ===== 소개 뷰 ===== -->
   <div id="viewAbout" hidden>
     <div class="wrap">
@@ -878,7 +909,7 @@ function slideHTML(p, i){
 function renderWorks(){
   $('#tabs').innerHTML = `<a href="#all" data-v="all">전체</a>` +
     CATS.map(c => `<a href="#${c.id}" data-v="${c.id}">${c.name}</a>`).join('') +
-    `<span class="sep" aria-hidden="true"></span><a class="special" href="#perf" data-v="perf">성과</a><a class="special" href="#about" data-v="about">소개</a>`;
+    `<a href="#detail" data-v="detail">상세페이지</a><span class="sep" aria-hidden="true"></span><a class="special" href="#perf" data-v="perf">성과</a><a class="special" href="#about" data-v="about">소개</a>`;
   $('#ticker').innerHTML = `<span>PORTFOLIO <span class="star"></span> 2026 <span class="star"></span> PARK JAE KWANG <span class="star"></span> PRE · MAIN · POST <span class="star"></span></span>`.repeat(6);
   $('#works').innerHTML = CATS.map(c => {
     const ps = P.filter(p => p.cat === c.id);
@@ -894,12 +925,61 @@ function renderWorks(){
   }).join('');
 }
 
+/* ================= 상세페이지 ================= */
+const DP = [{"id":"volumepick","t":"다슈 데일리 볼륨픽 슬림","s":"뿌리볼륨 헤어 브러시","g":"A000000233392","m":[["01.mp4",780,1620],["02.mp4",780,1538],["03.mp4",780,1176],["04.jpg",780,990],["05.mp4",780,1096],["06.jpg",780,1076],["07.mp4",780,1754],["08.jpg",780,1799],["09.mp4",780,1470],["10.jpg",780,861],["11.jpg",780,1526],["12.mp4",780,916],["13.mp4",780,1094],["14.jpg",780,750],["15.mp4",780,1258],["16.jpg",780,354],["17.mp4",780,664],["18.jpg",780,4826],["19.mp4",780,1310]]},{"id":"scalptattoo","t":"다슈 데일리 올데이 퍼펙트 두피 타투","s":"두피 커버","g":"A000000247084","m":[["01.jpg",780,1464],["02.jpg",780,1803],["03.jpg",780,5476],["04.mp4",780,484],["05.jpg",780,1760],["06.mp4",780,454],["07.jpg",780,404],["08.mp4",780,458],["09.jpg",780,2535],["10.mp4",780,454],["11.jpg",780,2824],["12.mp4",780,616],["13.jpg",780,5324],["14.mp4",780,468],["15.jpg",780,459],["16.mp4",780,468],["17.jpg",780,3278],["18.mp4",780,484],["19.jpg",780,2176],["20.jpg",780,644],["21.mp4",780,476],["22.jpg",780,79],["23.mp4",780,476],["24.jpg",780,1452],["25.mp4",780,476],["26.jpg",780,1112],["27.mp4",780,476],["28.jpg",780,1820],["29.mp4",780,454],["30.jpg",780,3622],["31.mp4",780,484],["32.jpg",780,4799],["33.jpg",780,1980],["34.jpg",780,4796]]},{"id":"styler","t":"다슈 데일리 이지 슬림 스타일러","s":"듀얼 고데기","g":"A000000230794","m":[["01.mp4",780,260],["02.jpg",780,831],["03.mp4",780,1248],["04.jpg",780,464],["05.mp4",780,1328],["06.jpg",780,455],["07.mp4",780,686],["08.jpg",780,2991],["09.jpg",780,3363],["10.mp4",780,484],["11.jpg",780,2077],["12.jpg",780,1942],["13.mp4",780,624],["14.mp4",780,624],["15.mp4",780,624],["16.jpg",780,4643],["17.jpg",780,5260],["18.jpg",780,5572],["19.jpg",780,1929]]},{"id":"lipbalm","t":"다슈 맨즈 워터 스냅 컬러 립밤","s":"컬러 립밤","g":"A000000235269","m":[["01.jpg",780,2069],["02.jpg",780,2416],["03.mp4",780,780],["04.jpg",780,5056],["05.mp4",780,840],["06.jpg",780,1056],["07.mp4",780,936],["08.jpg",780,6421],["09.mp4",780,624],["10.jpg",780,1965]]},{"id":"nippleband","t":"다슈 맨즈 에어핏 니플 밴드","s":"실리콘 니플 밴드","g":"A000000227367","m":[["01.jpg",780,1097],["02.jpg",780,8674],["03.mp4",780,530],["04.jpg",780,5476],["05.jpg",780,3699],["06.mp4",780,1032],["07.jpg",780,3575],["08.jpg",780,5851],["09.mp4",780,530],["10.jpg",780,4903],["11.jpg",780,4182]]}];
+const dpMedia = d => d.m.map(([f, w, hh]) => f.endsWith('.mp4')
+  ? `<video data-src="media/dp_${d.id}_${f}" width="${w}" height="${hh}" muted loop playsinline preload="none"></video>`
+  : `<img src="media/dp_${d.id}_${f}" width="${w}" height="${hh}" loading="lazy" alt="">`).join('');
+const dpIO = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+}), {rootMargin: '200px 0px'});
+let dpDone = false;
+function renderDetail(){
+  if (dpDone) return; dpDone = true;
+  $('#dpRow').innerHTML = DP.map(d => {
+    const nv = d.m.filter(x => x[0].endsWith('.mp4')).length;
+    return `<article class="dp-col" aria-label="${esc(d.t)}">
+      <div class="dp-head"><b>${esc(d.t)}</b><span>${esc(d.s)}</span><span class="n">영상 ${nv}</span><button class="dp-big" type="button" data-dp="${d.id}">크게 보기</button></div>
+      <div class="dp-scroll" data-dp="${d.id}">${dpMedia(d)}</div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('.dp-scroll video').forEach(v => dpIO.observe(v));
+}
+function dpOpen(id){
+  const d = DP.find(x => x.id === id); if (!d) return;
+  let lb = $('#dpLb');
+  if (!lb){
+    lb = document.createElement('div'); lb.id = 'dpLb'; lb.className = 'dp-lb'; lb.hidden = true;
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = `<div class="dp-lb-bar"><b></b><button type="button">닫기</button></div><div class="dp-lb-body"><div class="pg"></div></div>`;
+    document.body.appendChild(lb);
+    lb.querySelector('button').addEventListener('click', dpClose);
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('dp-lb-body')) dpClose(); });
+  }
+  lb.querySelector('b').textContent = d.t;
+  lb.setAttribute('aria-label', d.t);
+  const pg = lb.querySelector('.pg'); pg.innerHTML = dpMedia(d);
+  lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+  lb.querySelector('.dp-lb-body').scrollTop = 0;
+  pg.querySelectorAll('video').forEach(v => dpIO.observe(v));
+  lb.querySelector('button').focus();
+}
+function dpClose(){
+  const lb = $('#dpLb'); if (!lb || lb.hidden) return;
+  lb.querySelectorAll('video').forEach(v => { dpIO.unobserve(v); v.pause(); });
+  lb.querySelector('.pg').innerHTML = ''; lb.hidden = true; document.documentElement.style.overflow = '';
+}
+document.addEventListener('click', e => { const t = e.target.closest('.dp-big,.dp-scroll'); if (t) dpOpen(t.dataset.dp); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dpClose(); });
+
 /* ================= 라우팅 ================= */
 let view = 'all';
 function setView(v){
   view = v;
-  const isWorks = v !== 'perf' && v !== 'about';
-  $('#viewWorks').hidden = !isWorks; $('#viewPerf').hidden = v !== 'perf'; $('#viewAbout').hidden = v !== 'about';
+  const isWorks = v !== 'perf' && v !== 'about' && v !== 'detail';
+  $('#viewWorks').hidden = !isWorks; $('#viewPerf').hidden = v !== 'perf'; $('#viewAbout').hidden = v !== 'about'; $('#viewDetail').hidden = v !== 'detail';
+  if (v === 'detail') renderDetail();
   if (isWorks){
     document.querySelectorAll('.cat').forEach(s => s.hidden = v !== 'all' && s.dataset.cat !== v);
     $('#coverWrap').hidden = v !== 'all';
@@ -913,11 +993,11 @@ function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('p-')){
     const p = P.find(x => 'p-' + x.id === h);
-    if (p && (view === 'perf' || view === 'about' || (view !== 'all' && view !== p.cat))) setView(p.cat);
+    if (p && (view === 'perf' || view === 'about' || view === 'detail' || (view !== 'all' && view !== p.cat))) setView(p.cat);
     const t = document.getElementById(h); if (t) t.scrollIntoView();
     return;
   }
-  const v = !h || h === 'all' ? 'all' : (catOf(h) || h === 'perf' || h === 'about') ? h : null;
+  const v = !h || h === 'all' ? 'all' : (catOf(h) || h === 'perf' || h === 'about' || h === 'detail') ? h : null;
   if (v){ setView(v); scrollTo({top: 0}); }
 }
 addEventListener('hashchange', route);
